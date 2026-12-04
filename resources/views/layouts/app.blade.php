@@ -1,28 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Training Institute')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('students.index') }}">Training Institute</a>
-        <div class="navbar-nav">
-            <a class="nav-link" href="{{ route('students.index') }}">Students</a>
-            <a class="nav-link" href="{{ route('courses.index') }}">Courses</a>
-        </div>
-    </div>
-</nav>
-
-<main class="container">
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    @yield('content')
-</main>
-</body>
-</html>
+<x-layouts.app title="Students">
+<h1>Students</h1>
+<a href="{{ route('students.create') }}" class="btn">Create Student</a>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+@forelse($students as $student)
+<tr>
+<td>{{ $student->id }}</td>
+<td>{{ $student->name }}</td>
+20 / 36
+<td>{{ $student->email }}</td>
+<td>{{ $student->phone }}</td>
+<td>
+<a href="{{ route('students.show', $student) }}">View</a>
+<a href="{{ route('students.edit', $student) }}">Edit</a>
+<x-delete-form :action="route('students.destroy', $student)" />
+</td>
+</tr>
+@empty
+<tr>
+<td colspan="5">No students found.</td>
+</tr>
+@endforelse
+</tbody>
+</table>
+</x-layouts.app>
